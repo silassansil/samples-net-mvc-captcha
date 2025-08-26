@@ -1,0 +1,96 @@
+@model CaptchaPOC.Models.CaptchaTestModel
+@using CaptchaMvc.HtmlHelpers
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>POC - CaptchaMvc.Mvc4</title>
+    <meta charset="utf-8" />
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="email"] { 
+            width: 100%; 
+            padding: 8px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+        }
+        .captcha-container { 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            background-color: #f9f9f9; 
+            border-radius: 4px; 
+        }
+        .btn { 
+            background-color: #007cba; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+        .btn:hover { background-color: #005a87; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .validation-summary-errors { color: red; }
+        .field-validation-error { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>POC - CaptchaMvc.Mvc4</h1>
+        <p>Teste da biblioteca CaptchaMvc.Mvc4 v1.5.0 (mesma usada no fzuy-cep)</p>
+        
+        @if (!string.IsNullOrEmpty(ViewBag.Message))
+        {
+            <div class="@(ViewBag.IsValid ? "success" : "error")">
+                @ViewBag.Message
+            </div>
+        }
+
+        @using (Html.BeginForm())
+        {
+            @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+            
+            <div class="form-group">
+                <label for="Nome">Nome:</label>
+                @Html.TextBoxFor(m => m.Nome, new { placeholder = "Digite seu nome" })
+            </div>
+
+            <div class="form-group">
+                <label for="Email">Email:</label>
+                @Html.TextBoxFor(m => m.Email, new { placeholder = "Digite seu email", type = "email" })
+            </div>
+
+            <div class="form-group">
+                <label>Captcha de Segurança:</label>
+                <div class="captcha-container">
+                    @Html.Captcha("", "Digite o código da imagem", 4)
+                    <br />
+                    @Html.TextBoxFor(m => m.CaptchaCode, new { placeholder = "Digite o código do captcha" })
+                    @Html.ValidationMessageFor(m => m.CaptchaCode, "", new { @class = "field-validation-error" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Enviar Formulário" class="btn" />
+            </div>
+        }
+
+        <hr />
+        <h3>Informações da POC:</h3>
+        <ul>
+            <li><strong>Biblioteca:</strong> CaptchaMvc.Mvc4 v1.5.0</li>
+            <li><strong>Framework:</strong> ASP.NET MVC 4.8</li>
+            <li><strong>Método:</strong> @Html.Captcha() + CaptchaHelper.VerifyAndExpireSolution()</li>
+            <li><strong>Compatibilidade:</strong> Mesma configuração do fzuy-cep</li>
+        </ul>
+    </div>
+</body>
+</html>
